@@ -8,6 +8,21 @@
       "timing_pass": true
     }
   },
+  "eda": {
+    "group_rates": {
+      "age: 30-44": 0.2089,
+      "age: 45-59": 0.2433,
+      "age: 60+": 0.2703,
+      "age: <30": 0.2275,
+      "marital: married": 0.2361,
+      "marital: others": 0.2412,
+      "marital: single": 0.2086,
+      "marital: unknown": 0.0952,
+      "sex: female": 0.2084,
+      "sex: male": 0.2407
+    },
+    "pay_sep_late2_rate": 0.6983
+  },
   "kickoff": {
     "holdout_rows": 4802,
     "model": "logistic C=1, PLAN \u00a75 pipeline",
