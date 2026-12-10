@@ -1,5 +1,23 @@
 {
   "audit": {
+    "flags": {
+      "conflict_groups": 109,
+      "dup_groups": 170,
+      "pay1_later_max": 28,
+      "rows": {
+        "EDUCATION 0, 5 or 6 (undocumented)": 345,
+        "MARRIAGE 0 (undocumented)": 54,
+        "PAY code 1 used almost only in September": 3688,
+        "PAY_SEP 0 (undocumented)": 14737,
+        "PAY_SEP \u22122 (undocumented)": 2759,
+        "Rows in duplicate profiles": 833,
+        "Rows in duplicate profiles with conflicting labels": 680,
+        "Rows paying above the previous month's positive bill": 5938,
+        "Rows with a negative bill (any month)": 1930
+      },
+      "zero_profile_dup_rows": 729,
+      "zero_profile_rows": 795
+    },
     "leakage": {
       "dev_rows": 24000,
       "max_feature": "PAY_SEP",
@@ -20,6 +38,23 @@
       "marital: unknown": 0.0952,
       "sex: female": 0.2084,
       "sex: male": 0.2407
+    },
+    "headlines": {
+      "bill_corr_max": 0.9523,
+      "bill_corr_min": 0.7967,
+      "limit_median": {
+        "default": 90000.0,
+        "no_default": 150000.0
+      },
+      "pay_sep_1_rate": 0.3393,
+      "pay_sep_ontime_rate_max": 0.1676,
+      "pay_sep_ontime_rate_min": 0.1276,
+      "util_negative_share": 0.0207,
+      "util_over_limit_share": 0.0705,
+      "util_sep_median": {
+        "default": 0.4997,
+        "no_default": 0.267
+      }
     },
     "pay_sep_late2_rate": 0.6983
   },
@@ -839,6 +874,187 @@
           "high": "male",
           "low": "female"
         }
+      }
+    }
+  },
+  "review": {
+    "calibration_bins_outside": 2,
+    "calibration_worst_bin": {
+      "gap": 0.0309,
+      "mean_p": 0.0859
+    },
+    "cost_ratio": {
+      "10": {
+        "cost": 0.7083,
+        "flag_all": 0.7788,
+        "flag_none": 2.2117,
+        "flags_per_1000": 786.5,
+        "missed_per_1000": 13.0,
+        "threshold": 0.095
+      },
+      "2": {
+        "cost": 0.3125,
+        "flag_all": 0.7788,
+        "flag_none": 0.4423,
+        "flags_per_1000": 197.1667,
+        "missed_per_1000": 112.1667,
+        "threshold": 0.305
+      },
+      "5": {
+        "cost": 0.5697,
+        "flag_all": 0.7788,
+        "flag_none": 1.1058,
+        "flags_per_1000": 487.8333,
+        "missed_per_1000": 50.5,
+        "threshold": 0.145
+      }
+    },
+    "cost_ratio_ci": {
+      "cost_10": [
+        0.6796,
+        0.7383
+      ],
+      "cost_2": [
+        0.2952,
+        0.33
+      ],
+      "cost_5": [
+        0.5419,
+        0.5982
+      ],
+      "flags_10": [
+        775.5944,
+        796.4328
+      ],
+      "flags_2": [
+        185.7829,
+        208.9987
+      ],
+      "flags_5": [
+        473.7895,
+        501.2404
+      ],
+      "missed_10": [
+        10.1851,
+        15.8891
+      ],
+      "missed_2": [
+        103.5523,
+        120.7182
+      ],
+      "missed_5": [
+        44.9775,
+        56.072
+      ]
+    },
+    "sample_sizes": {
+      "flagged_default_rate": 0.3498,
+      "married_fpr": 0.3981,
+      "others_nondefaulters_needed": 387,
+      "others_share_nondefaulting": 0.00733,
+      "pilot_per_arm": 1376,
+      "shadow_clients": 52773
+    },
+    "tests": {
+      "Q1 test AUC, XGBoost \u2212 logistic": {
+        "ci": [
+          0.0083,
+          0.0189
+        ],
+        "estimate": 0.0136,
+        "p": 0.0005,
+        "p_holm": 0.005,
+        "significant": true
+      },
+      "Q1 test cost at 5:1, XGBoost \u2212 logistic": {
+        "ci": [
+          -0.0351,
+          0.0022
+        ],
+        "estimate": -0.0162,
+        "p": 0.087,
+        "p_holm": 0.435,
+        "significant": false
+      },
+      "Q3 missed per 1,000, 10:1 \u2212 5:1": {
+        "ci": [
+          -42.2937,
+          -32.7349
+        ],
+        "estimate": -37.5,
+        "p": 0.0005,
+        "p_holm": 0.005,
+        "significant": true
+      },
+      "Q3 missed per 1,000, 2:1 \u2212 5:1": {
+        "ci": [
+          54.9448,
+          68.6922
+        ],
+        "estimate": 61.6667,
+        "p": 0.0005,
+        "p_holm": 0.005,
+        "significant": true
+      },
+      "Q5 age_band FPR, <30 \u2212 30-44": {
+        "ci": [
+          0.039,
+          0.1018
+        ],
+        "estimate": 0.0713,
+        "p": 0.0005,
+        "p_holm": 0.005,
+        "significant": true
+      },
+      "Q5 age_band TPR, <30 \u2212 45-59": {
+        "ci": [
+          0.0186,
+          0.1506
+        ],
+        "estimate": 0.085,
+        "p": 0.015,
+        "p_holm": 0.09,
+        "significant": false
+      },
+      "Q5 marital FPR, single \u2212 married": {
+        "ci": [
+          -0.015,
+          0.0424
+        ],
+        "estimate": 0.0138,
+        "p": 0.343,
+        "p_holm": 0.756,
+        "significant": false
+      },
+      "Q5 marital TPR, single \u2212 married": {
+        "ci": [
+          -0.022,
+          0.0712
+        ],
+        "estimate": 0.027,
+        "p": 0.252,
+        "p_holm": 0.756,
+        "significant": false
+      },
+      "Q5 sex FPR, male \u2212 female": {
+        "ci": [
+          -0.0079,
+          0.0516
+        ],
+        "estimate": 0.0213,
+        "p": 0.147,
+        "p_holm": 0.588,
+        "significant": false
+      },
+      "Q5 sex TPR, female \u2212 male": {
+        "ci": [
+          -0.0395,
+          0.0525
+        ],
+        "estimate": 0.0072,
+        "p": 0.773,
+        "p_holm": 0.773,
+        "significant": false
       }
     }
   },

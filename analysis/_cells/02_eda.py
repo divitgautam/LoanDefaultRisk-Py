@@ -110,3 +110,9 @@ headline(fig, f"Default rates differ by group before any model: men {male:.1%} v
 footnote(fig, SRC + " Descriptive only: none of these attributes is a model feature. Sparse = fewer than 100 rows or 20 defaults.")
 print(save(fig, "eda/05_default_by_group"))
 record("eda.group_rates", {r.group: round(float(r.rate), 4) for r in G.itertuples()})
+record("eda.headlines", {"pay_sep_ontime_rate_min": round(float(r_ok.min()), 4), "pay_sep_ontime_rate_max": round(float(r_ok.max()), 4),
+                         "pay_sep_1_rate": round(float(g.loc[1, "rate"]), 4),
+                         "util_sep_median": {"default": round(float(med[1]), 4), "no_default": round(float(med[0]), 4)},
+                         "util_over_limit_share": round(float((u > 1).mean()), 4), "util_negative_share": round(float((u < 0).mean()), 4),
+                         "limit_median": {"default": float(lm[1]), "no_default": float(lm[0])},
+                         "bill_corr_min": round(float(off.min()), 4), "bill_corr_max": round(float(off.max()), 4)})

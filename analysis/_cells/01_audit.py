@@ -53,6 +53,9 @@ FLAGS = pd.DataFrame([
 ], columns=["flag", "rows", "decision"])
 display(FLAGS)
 print("zero bills and payments in all six months:", zero_profile, "rows")
+record("audit.flags", {"rows": {r.flag: r.rows for r in FLAGS.itertuples()}, "pay1_later_max": code1_later,
+                       "dup_groups": int(d.loc[dup, "dup_group"].nunique()), "conflict_groups": int(conflict_groups),
+                       "zero_profile_rows": int(zero_profile), "zero_profile_dup_rows": zero_dup})
 display(pay_codes)
 # %%
 assert int(edu.reindex([0, 5, 6]).fillna(0).sum()) == 14 + 280 + 51 and int(mar.get(0, 0)) == 54            # shortlist counts
