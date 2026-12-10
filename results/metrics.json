@@ -1,4 +1,13 @@
 {
+  "audit": {
+    "leakage": {
+      "dev_rows": 24000,
+      "max_feature": "PAY_SEP",
+      "max_single_auc": 0.6914,
+      "open_flags": 0,
+      "timing_pass": true
+    }
+  },
   "kickoff": {
     "holdout_rows": 4802,
     "model": "logistic C=1, PLAN \u00a75 pipeline",
