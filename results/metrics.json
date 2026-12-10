@@ -1,0 +1,10 @@
+{
+  "kickoff": {
+    "holdout_rows": 4802,
+    "model": "logistic C=1, PLAN \u00a75 pipeline",
+    "passed": true,
+    "roc_auc": 0.7829,
+    "threshold": 0.7,
+    "train_rows": 19198
+  }
+}
