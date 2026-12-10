@@ -6,7 +6,7 @@ Two checks:
 2. Sweep: every other number must equal a source value v (or 100·v when the line uses % or pp) at its own precision.
    shortcut: the sweep is weak for 1-2 digit numbers (about 600 source values make chance matches likely); claims that
    matter go in PINNED. Structural constants (ratios, limits, years, sample-design figures) are listed in CONSTANTS.
-Skipped: fenced code, inline code, image links, and digits that are part of a name (Q1, R1, 01_flags).
+Skipped: fenced code, inline code, image links, URLs, and digits that are part of a name (Q1, R1, 01_flags).
 """
 import json
 import re
@@ -14,7 +14,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = [ROOT / "docs" / "data_science_review.md", ROOT / "docs" / "analysis_gallery.md", ROOT / "README.md"]
+DOCS = [ROOT / "docs" / "data_science_review.md", ROOT / "docs" / "analysis_gallery.md", ROOT / "README.md",
+        ROOT / "docs" / "linkedin_post.md"]
 CONSTANTS = {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12,   # list items, ratios 2:1 5:1 10:1, bins, months, "8 shortlist counts"
     19, 26, 100, 20,                         # charts in the gallery, model features, sparse rule (rows, defaults)
@@ -22,6 +23,7 @@ CONSTANTS = {
     0.5, 0.005, 0.05, 0.8, 0.145,            # chance level, Brier margin, alpha, power, chosen threshold
     350, 2005, 2009, 3.13,                   # UCI dataset id, cohort year, citation year, Python version
     24000,                                   # development rows (also audit.leakage.dev_rows)
+    3000,                                    # LinkedIn's post length limit
 }
 
 
@@ -47,6 +49,7 @@ def numbers(text):
     text = re.sub(r"```.*?```", "", text, flags=re.S)
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
     text = re.sub(r"`[^`]*`", "", text)
+    text = re.sub(r"https?://\S+", "", text)
     for m in re.finditer(r"(?<![\w.])[−-]?\d[\d,]*(?:\.\d+)?(?![\w])", text):
         tok = m.group(0)
         if re.search(r"\d:\d", text[m.start():m.end() + 2]) or text[m.end():m.end() + 1] == ":":
@@ -102,6 +105,12 @@ def pinned(M):
         (G, "men {:.1%} vs women {:.1%}".format(get(M, "eda.group_rates.sex: male"), get(M, "eda.group_rates.sex: female"))),
         (G, "costs {:.3f} per client".format(get(M, "models.oof.thresholds.lr_5.cost"))),
         (G, "AUC {:.2f})".format(get(M, "fairness.proxy_auc.marital"))),
+        ("README.md", "{:.3f} vs {:.3f} (difference CI {:.4f} to {:.4f})".format(
+            get(M, "test.cost"), get(M, "test.flag_all"), *get(M, "test.cost_minus_flag_all_ci")).replace("-", "−")),
+        ("README.md", "ROC-AUC {:.3f} (CI {:.4f} to {:.4f})".format(get(M, "test.metrics.lr.roc_auc"), *get(M, "test.auc_ci_chosen"))),
+        ("README.md", "{:.1f} pp (CI {:.2f} to {:.2f})".format(100 * get(M, "models.preseal.marital.fpr.gap"),
+                                                             *[100 * x for x in get(M, "models.preseal.marital.fpr.ci")])),
+        ("README.md", "about {:,} scored clients".format(get(M, "review.sample_sizes.shadow_clients"))),
     ]
 
 
