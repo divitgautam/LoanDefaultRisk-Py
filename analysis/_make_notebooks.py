@@ -1,11 +1,12 @@
-"""Builds and executes the analysis notebooks (template v1.2.0) from the cell scripts in analysis/_cells/.
+"""Builds and executes the analysis notebooks (template v1.3.0) from the cell scripts in analysis/_cells/.
 
     python analysis/_make_notebooks.py            # build + execute every notebook (outputs saved, charts written to <docs>/eda and <docs>/ds)
     python analysis/_make_notebooks.py --no-exec  # only (re)write the .ipynb files
     python analysis/_make_notebooks.py 02 05      # only notebooks whose number is listed
 
 A cell script is plain Python: a line `# %%` starts a code cell, `# %% [markdown]` starts a markdown cell whose lines are written as `# text`.
-Settings: config.json (or ANALYSIS_CONFIG=path). Needs: nbformat, nbclient, ipykernel, seaborn, pandas, scipy, statsmodels, scikit-learn, matplotlib.
+Settings: config.json (or ANALYSIS_CONFIG=path); "kernel" names the Jupyter kernel (register the project venv with
+`.venv/Scripts/python -m ipykernel install --user --name <kernel>`; default "python3" runs whatever Jupyter resolves, often Anaconda). Needs: nbformat, nbclient, ipykernel, seaborn, pandas, scipy, statsmodels, scikit-learn, matplotlib.
 """
 import re
 import sys
@@ -15,6 +16,8 @@ import nbformat as nbf
 from nbclient import NotebookClient
 
 HERE = Path(__file__).resolve().parent
+import json, os  # noqa: E402
+KERNEL = json.loads(Path(os.environ.get("ANALYSIS_CONFIG") or HERE / "config.json").read_text(encoding="utf-8")).get("kernel") or "python3"
 CELLS = HERE / "_cells"
 BOOKS = {
     "00_load_clean": ["00_load_clean.py"],
@@ -54,7 +57,7 @@ def parse(text):
 
 def build(name, files):
     book = nbf.v4.new_notebook()
-    book.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
+    book.metadata["kernelspec"] = {"name": KERNEL, "display_name": KERNEL, "language": "python"}
     for f in files:
         book.cells += parse((CELLS / f).read_text(encoding="utf-8"))
     return book
@@ -69,8 +72,8 @@ def main(argv):
         book = build(name, files)
         path = HERE / f"{name}.ipynb"
         if execute:
-            print(f"executing {name} ({len(book.cells)} cells) ...", flush=True)
-            NotebookClient(book, timeout=1200, kernel_name="loandefaultrisk", resources={"metadata": {"path": str(HERE)}}).execute()
+            print(f"executing {name} ({len(book.cells)} cells) on kernel {KERNEL} ...", flush=True)
+            NotebookClient(book, timeout=1200, kernel_name=KERNEL, resources={"metadata": {"path": str(HERE)}}).execute()
         nbf.write(book, path)
         print("wrote", path.name, flush=True)
 

@@ -1,5 +1,6 @@
 {
   "project": "LoanDefaultRisk-Py",
+  "kernel": "loandefaultrisk",
   "data_dir": "../data/clean",
   "docs_dir": "../docs",
   "results": "../results/metrics.json",
