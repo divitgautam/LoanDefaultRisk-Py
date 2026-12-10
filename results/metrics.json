@@ -30,5 +30,380 @@
     "roc_auc": 0.7829,
     "threshold": 0.7,
     "train_rows": 19198
+  },
+  "models": {
+    "hyperparameters": {
+      "logistic_C": 0.1,
+      "outer_folds": [
+        {
+          "C": 0.1,
+          "xgb_depth": 4,
+          "xgb_trees": 254
+        },
+        {
+          "C": 0.1,
+          "xgb_depth": 5,
+          "xgb_trees": 190
+        },
+        {
+          "C": 0.1,
+          "xgb_depth": 4,
+          "xgb_trees": 257
+        },
+        {
+          "C": 1.0,
+          "xgb_depth": 4,
+          "xgb_trees": 107
+        },
+        {
+          "C": 0.1,
+          "xgb_depth": 5,
+          "xgb_trees": 46
+        }
+      ],
+      "xgboost": {
+        "colsample_bytree": 0.8989280440549523,
+        "learning_rate": 0.06929822775855704,
+        "max_depth": 3,
+        "min_child_weight": 13,
+        "n_estimators": 127,
+        "subsample": 0.6563696899899051
+      }
+    },
+    "oof": {
+      "baselines": {
+        "10": {
+          "flag_all": 0.77879,
+          "flag_none": 2.21208
+        },
+        "2": {
+          "flag_all": 0.77879,
+          "flag_none": 0.44242
+        },
+        "5": {
+          "flag_all": 0.77879,
+          "flag_none": 1.10604
+        }
+      },
+      "brief_start_1_6": 0.1667,
+      "chosen": "lr",
+      "metrics": {
+        "lr": {
+          "avg_precision": 0.54414,
+          "brier": 0.1356,
+          "calib_gap": 0.01205,
+          "calib_gap_raw": 0.0119,
+          "prevalence": 0.22121,
+          "roc_auc": 0.77744
+        },
+        "xgb": {
+          "avg_precision": 0.55921,
+          "brier": 0.13388,
+          "calib_gap": 0.00353,
+          "calib_gap_raw": 0.00536,
+          "prevalence": 0.22121,
+          "roc_auc": 0.78389
+        }
+      },
+      "threshold": 0.145,
+      "thresholds": {
+        "lr_10": {
+          "cost": 0.71104,
+          "flags_per_1000": 781.45833,
+          "missed_per_1000": 13.70833,
+          "threshold": 0.095
+        },
+        "lr_2": {
+          "cost": 0.30454,
+          "flags_per_1000": 199.25,
+          "missed_per_1000": 108.83333,
+          "threshold": 0.305
+        },
+        "lr_5": {
+          "cost": 0.54933,
+          "flags_per_1000": 497.79167,
+          "missed_per_1000": 45.45833,
+          "threshold": 0.145
+        },
+        "xgb_10": {
+          "cost": 0.69342,
+          "flags_per_1000": 754.66667,
+          "missed_per_1000": 14.54167,
+          "threshold": 0.09
+        },
+        "xgb_2": {
+          "cost": 0.30208,
+          "flags_per_1000": 195.16667,
+          "missed_per_1000": 109.375,
+          "threshold": 0.325
+        },
+        "xgb_5": {
+          "cost": 0.54275,
+          "flags_per_1000": 437.45833,
+          "missed_per_1000": 54.41667,
+          "threshold": 0.165
+        }
+      },
+      "xgb_minus_lr": {
+        "auc": 0.00645,
+        "auc_ci": [
+          0.00354,
+          0.00935
+        ],
+        "brier": -0.00171,
+        "cost": -0.00658,
+        "cost_ci": [
+          -0.01596,
+          0.00286
+        ]
+      }
+    },
+    "preseal": {
+      "age_band": {
+        "fpr": {
+          "ci": [
+            0.0691,
+            0.101
+          ],
+          "fails": false,
+          "gap": 0.0847,
+          "high": "<30",
+          "low": "30-44"
+        },
+        "tpr": {
+          "ci": [
+            0.0283,
+            0.0766
+          ],
+          "fails": false,
+          "gap": 0.0521,
+          "high": "<30",
+          "low": "30-44"
+        }
+      },
+      "calib_gap": 0.01205,
+      "calib_ok": true,
+      "marital": {
+        "fpr": {
+          "ci": [
+            0.0391,
+            0.1769
+          ],
+          "fails": true,
+          "gap": 0.109,
+          "high": "others",
+          "low": "married"
+        },
+        "tpr": {
+          "ci": [
+            -0.0067,
+            0.0375
+          ],
+          "fails": false,
+          "gap": 0.0161,
+          "high": "single",
+          "low": "married"
+        }
+      },
+      "passed": false,
+      "sex": {
+        "fpr": {
+          "ci": [
+            0.017,
+            0.0476
+          ],
+          "fails": false,
+          "gap": 0.0322,
+          "high": "male",
+          "low": "female"
+        },
+        "tpr": {
+          "ci": [
+            0.0037,
+            0.0488
+          ],
+          "fails": false,
+          "gap": 0.0261,
+          "high": "male",
+          "low": "female"
+        }
+      }
+    }
+  },
+  "test": {
+    "auc_ci_chosen": [
+      0.7554,
+      0.7855
+    ],
+    "calibration": {
+      "bin": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0
+      ],
+      "gap": [
+        0.00218,
+        0.03092,
+        0.00521,
+        0.0049,
+        0.0224,
+        0.02936,
+        0.02412,
+        0.02202,
+        0.00831,
+        0.02742
+      ],
+      "mean_p": [
+        0.06385,
+        0.08592,
+        0.10021,
+        0.1151,
+        0.1326,
+        0.15397,
+        0.18912,
+        0.25298,
+        0.40503,
+        0.71575
+      ],
+      "n": [
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600
+      ],
+      "rate": [
+        0.06167,
+        0.055,
+        0.095,
+        0.12,
+        0.155,
+        0.18333,
+        0.165,
+        0.275,
+        0.41333,
+        0.68833
+      ]
+    },
+    "chosen": "lr",
+    "cost": 0.56967,
+    "cost_minus_flag_all_ci": [
+      -0.24244,
+      -0.17623
+    ],
+    "disparity": {
+      "age_band": {
+        "fpr": {
+          "ci": [
+            0.039,
+            0.1018
+          ],
+          "fails": false,
+          "gap": 0.0713,
+          "high": "<30",
+          "low": "30-44"
+        },
+        "tpr": {
+          "ci": [
+            0.0186,
+            0.1506
+          ],
+          "fails": false,
+          "gap": 0.085,
+          "high": "<30",
+          "low": "45-59"
+        }
+      },
+      "marital": {
+        "fpr": {
+          "ci": [
+            -0.015,
+            0.0424
+          ],
+          "fails": false,
+          "gap": 0.0138,
+          "high": "single",
+          "low": "married"
+        },
+        "tpr": {
+          "ci": [
+            -0.022,
+            0.0712
+          ],
+          "fails": false,
+          "gap": 0.027,
+          "high": "single",
+          "low": "married"
+        }
+      },
+      "sex": {
+        "fpr": {
+          "ci": [
+            -0.0079,
+            0.0516
+          ],
+          "fails": false,
+          "gap": 0.0213,
+          "high": "male",
+          "low": "female"
+        },
+        "tpr": {
+          "ci": [
+            -0.0395,
+            0.0525
+          ],
+          "fails": false,
+          "gap": 0.0072,
+          "high": "female",
+          "low": "male"
+        }
+      }
+    },
+    "flag_all": 0.77883,
+    "flag_none": 1.10583,
+    "flags_per_1000": 487.8,
+    "metrics": {
+      "lr": {
+        "avg_precision": 0.53189,
+        "brier": 0.13708,
+        "calib_gap": 0.01768,
+        "roc_auc": 0.77082
+      },
+      "xgb": {
+        "avg_precision": 0.5567,
+        "brier": 0.13429,
+        "calib_gap": 0.01418,
+        "roc_auc": 0.78441
+      }
+    },
+    "missed_per_1000": 50.5,
+    "prevalence": 0.22117,
+    "recommend": false,
+    "rows": 6000,
+    "threshold": 0.145,
+    "withhold_rule": {
+      "calib_gap_ok": true,
+      "cost_below_flag_all_ci": true,
+      "cost_below_flag_none": true,
+      "disparity_ok": true,
+      "no_open_leakage_flag": true,
+      "preseal_passed": false
+    },
+    "xgb_minus_lr_auc_ci": [
+      0.0083,
+      0.0189
+    ]
   }
 }
