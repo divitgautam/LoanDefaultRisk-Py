@@ -1,0 +1,11 @@
+# data stays out of git (download instructions in data/SOURCE.md)
+data/*
+!data/SOURCE.md
+!data/LICENSE_source.txt
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pkl
+*.joblib
+models/
+.env
