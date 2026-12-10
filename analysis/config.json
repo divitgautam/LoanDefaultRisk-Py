@@ -1,0 +1,12 @@
+{
+  "project": "LoanDefaultRisk-Py",
+  "data_dir": "../data/clean",
+  "docs_dir": "../docs",
+  "results": "../results/metrics.json",
+  "pii": ["ID"],
+  "target": "default",
+  "protected": ["SEX", "AGE", "MARRIAGE"],
+  "brand": "#1F5FA8",
+  "accent": "#F2A900",
+  "sequential": "YlGnBu"
+}
