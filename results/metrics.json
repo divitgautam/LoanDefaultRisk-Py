@@ -108,6 +108,533 @@
     },
     "share_repayment_status": 0.4302
   },
+  "fairness": {
+    "gaps": {
+      "oof.age_band.fpr": {
+        "ci": [
+          0.0691,
+          0.101
+        ],
+        "fails": false,
+        "gap": 0.0847,
+        "high": "<30",
+        "low": "30-44"
+      },
+      "oof.age_band.selection": {
+        "ci": [
+          0.0704,
+          0.0993
+        ],
+        "fails": false,
+        "gap": 0.0846,
+        "high": "<30",
+        "low": "30-44"
+      },
+      "oof.age_band.tpr": {
+        "ci": [
+          0.0283,
+          0.0766
+        ],
+        "fails": false,
+        "gap": 0.0521,
+        "high": "<30",
+        "low": "30-44"
+      },
+      "oof.marital.fpr": {
+        "ci": [
+          0.0391,
+          0.1769
+        ],
+        "fails": true,
+        "gap": 0.109,
+        "high": "others",
+        "low": "married"
+      },
+      "oof.marital.selection": {
+        "ci": [
+          0.0265,
+          0.146
+        ],
+        "fails": false,
+        "gap": 0.0857,
+        "high": "others",
+        "low": "married"
+      },
+      "oof.marital.tpr": {
+        "ci": [
+          -0.0067,
+          0.0375
+        ],
+        "fails": false,
+        "gap": 0.0161,
+        "high": "single",
+        "low": "married"
+      },
+      "oof.sex.fpr": {
+        "ci": [
+          0.017,
+          0.0476
+        ],
+        "fails": false,
+        "gap": 0.0322,
+        "high": "male",
+        "low": "female"
+      },
+      "oof.sex.selection": {
+        "ci": [
+          0.03,
+          0.0569
+        ],
+        "fails": false,
+        "gap": 0.0431,
+        "high": "male",
+        "low": "female"
+      },
+      "oof.sex.tpr": {
+        "ci": [
+          0.0037,
+          0.0488
+        ],
+        "fails": false,
+        "gap": 0.0261,
+        "high": "male",
+        "low": "female"
+      },
+      "test.age_band.fpr": {
+        "ci": [
+          0.039,
+          0.1018
+        ],
+        "fails": false,
+        "gap": 0.0713,
+        "high": "<30",
+        "low": "30-44"
+      },
+      "test.age_band.selection": {
+        "ci": [
+          0.0529,
+          0.1098
+        ],
+        "fails": false,
+        "gap": 0.0814,
+        "high": "<30",
+        "low": "30-44"
+      },
+      "test.age_band.tpr": {
+        "ci": [
+          0.0186,
+          0.1506
+        ],
+        "fails": false,
+        "gap": 0.085,
+        "high": "<30",
+        "low": "45-59"
+      },
+      "test.marital.fpr": {
+        "ci": [
+          -0.015,
+          0.0424
+        ],
+        "fails": false,
+        "gap": 0.0138,
+        "high": "single",
+        "low": "married"
+      },
+      "test.marital.selection": {
+        "ci": [
+          -0.0157,
+          0.0345
+        ],
+        "fails": false,
+        "gap": 0.0105,
+        "high": "single",
+        "low": "married"
+      },
+      "test.marital.tpr": {
+        "ci": [
+          -0.022,
+          0.0712
+        ],
+        "fails": false,
+        "gap": 0.027,
+        "high": "single",
+        "low": "married"
+      },
+      "test.sex.fpr": {
+        "ci": [
+          -0.0079,
+          0.0516
+        ],
+        "fails": false,
+        "gap": 0.0213,
+        "high": "male",
+        "low": "female"
+      },
+      "test.sex.selection": {
+        "ci": [
+          0.0039,
+          0.0566
+        ],
+        "fails": false,
+        "gap": 0.0295,
+        "high": "male",
+        "low": "female"
+      },
+      "test.sex.tpr": {
+        "ci": [
+          -0.0395,
+          0.0525
+        ],
+        "fails": false,
+        "gap": 0.0072,
+        "high": "female",
+        "low": "male"
+      }
+    },
+    "groups": {
+      "oof.age_band": [
+        {
+          "calib_gap": 0.0183,
+          "count": 7707.0,
+          "defaults": 1753.0,
+          "fpr": 0.46507,
+          "fpr_hi": 0.47791,
+          "fpr_lo": 0.45213,
+          "group": "<30",
+          "selection": 0.54652,
+          "selection_hi": 0.55822,
+          "selection_lo": 0.5352,
+          "sparse": false,
+          "tpr": 0.82316,
+          "tpr_hi": 0.84014,
+          "tpr_lo": 0.80448
+        },
+        {
+          "calib_gap": 0.01211,
+          "count": 12064.0,
+          "defaults": 2520.0,
+          "fpr": 0.38034,
+          "fpr_hi": 0.39061,
+          "fpr_lo": 0.37034,
+          "group": "30-44",
+          "selection": 0.46195,
+          "selection_hi": 0.47176,
+          "selection_lo": 0.45182,
+          "sparse": false,
+          "tpr": 0.77103,
+          "tpr_hi": 0.78747,
+          "tpr_lo": 0.75369
+        },
+        {
+          "calib_gap": 0.02592,
+          "count": 3970.0,
+          "defaults": 966.0,
+          "fpr": 0.41644,
+          "fpr_hi": 0.43369,
+          "fpr_lo": 0.39825,
+          "group": "45-59",
+          "selection": 0.51083,
+          "selection_hi": 0.52598,
+          "selection_lo": 0.49478,
+          "sparse": false,
+          "tpr": 0.80435,
+          "tpr_hi": 0.82982,
+          "tpr_lo": 0.77766
+        },
+        {
+          "calib_gap": 0.08869,
+          "count": 259.0,
+          "defaults": 70.0,
+          "fpr": 0.41799,
+          "fpr_hi": 0.48937,
+          "fpr_lo": 0.35131,
+          "group": "60+",
+          "selection": 0.51737,
+          "selection_hi": 0.5809,
+          "selection_lo": 0.45547,
+          "sparse": false,
+          "tpr": 0.78571,
+          "tpr_hi": 0.87671,
+          "tpr_lo": 0.68254
+        }
+      ],
+      "oof.marital": [
+        {
+          "calib_gap": 0.01979,
+          "count": 10908.0,
+          "defaults": 2575.0,
+          "fpr": 0.39866,
+          "fpr_hi": 0.40927,
+          "fpr_lo": 0.38771,
+          "group": "married",
+          "selection": 0.49019,
+          "selection_hi": 0.50032,
+          "selection_lo": 0.48024,
+          "sparse": false,
+          "tpr": 0.78641,
+          "tpr_hi": 0.80212,
+          "tpr_lo": 0.76984
+        },
+        {
+          "calib_gap": 0.01801,
+          "count": 12793.0,
+          "defaults": 2668.0,
+          "fpr": 0.42351,
+          "fpr_hi": 0.43386,
+          "fpr_lo": 0.41331,
+          "group": "single",
+          "selection": 0.50254,
+          "selection_hi": 0.51198,
+          "selection_lo": 0.49298,
+          "sparse": false,
+          "tpr": 0.80247,
+          "tpr_hi": 0.81697,
+          "tpr_lo": 0.78558
+        },
+        {
+          "calib_gap": 0.03445,
+          "count": 257.0,
+          "defaults": 62.0,
+          "fpr": 0.50769,
+          "fpr_hi": 0.57447,
+          "fpr_lo": 0.43748,
+          "group": "others",
+          "selection": 0.57588,
+          "selection_hi": 0.63636,
+          "selection_lo": 0.5171,
+          "sparse": false,
+          "tpr": 0.79032,
+          "tpr_hi": 0.89286,
+          "tpr_lo": 0.68182
+        },
+        {
+          "calib_gap": 0.15619,
+          "count": 42.0,
+          "defaults": 4.0,
+          "fpr": 0.52632,
+          "fpr_hi": 0.68753,
+          "fpr_lo": 0.3658,
+          "group": "unknown",
+          "selection": 0.54762,
+          "selection_hi": 0.70213,
+          "selection_lo": 0.39391,
+          "sparse": true,
+          "tpr": 0.75,
+          "tpr_hi": 1.0,
+          "tpr_lo": 0.0
+        }
+      ],
+      "oof.sex": [
+        {
+          "calib_gap": 0.02177,
+          "count": 9523.0,
+          "defaults": 2292.0,
+          "fpr": 0.43327,
+          "fpr_hi": 0.44552,
+          "fpr_lo": 0.42113,
+          "group": "male",
+          "selection": 0.52378,
+          "selection_hi": 0.53478,
+          "selection_lo": 0.51295,
+          "sparse": false,
+          "tpr": 0.80934,
+          "tpr_hi": 0.82515,
+          "tpr_lo": 0.79225
+        },
+        {
+          "calib_gap": 0.01217,
+          "count": 14477.0,
+          "defaults": 3017.0,
+          "fpr": 0.40105,
+          "fpr_hi": 0.41088,
+          "fpr_lo": 0.39146,
+          "group": "female",
+          "selection": 0.48069,
+          "selection_hi": 0.48993,
+          "selection_lo": 0.47147,
+          "sparse": false,
+          "tpr": 0.78323,
+          "tpr_hi": 0.79803,
+          "tpr_lo": 0.76856
+        }
+      ],
+      "test.age_band": [
+        {
+          "calib_gap": 0.03055,
+          "count": 1911.0,
+          "defaults": 444.0,
+          "fpr": 0.45058,
+          "fpr_hi": 0.47509,
+          "fpr_lo": 0.4241,
+          "group": "<30",
+          "selection": 0.53689,
+          "selection_hi": 0.55899,
+          "selection_lo": 0.51397,
+          "sparse": false,
+          "tpr": 0.82207,
+          "tpr_hi": 0.85615,
+          "tpr_lo": 0.78638
+        },
+        {
+          "calib_gap": 0.01907,
+          "count": 3032.0,
+          "defaults": 625.0,
+          "fpr": 0.37931,
+          "fpr_hi": 0.39883,
+          "fpr_lo": 0.35841,
+          "group": "30-44",
+          "selection": 0.45547,
+          "selection_hi": 0.47289,
+          "selection_lo": 0.43658,
+          "sparse": false,
+          "tpr": 0.7488,
+          "tpr_hi": 0.78415,
+          "tpr_lo": 0.715
+        },
+        {
+          "calib_gap": 0.01917,
+          "count": 977.0,
+          "defaults": 232.0,
+          "fpr": 0.41074,
+          "fpr_hi": 0.44682,
+          "fpr_lo": 0.37448,
+          "group": "45-59",
+          "selection": 0.48823,
+          "selection_hi": 0.52058,
+          "selection_lo": 0.45606,
+          "sparse": false,
+          "tpr": 0.73707,
+          "tpr_hi": 0.79339,
+          "tpr_lo": 0.68015
+        },
+        {
+          "calib_gap": 0.13427,
+          "count": 80.0,
+          "defaults": 26.0,
+          "fpr": 0.42593,
+          "fpr_hi": 0.56143,
+          "fpr_lo": 0.28782,
+          "group": "60+",
+          "selection": 0.5375,
+          "selection_hi": 0.64476,
+          "selection_lo": 0.4235,
+          "sparse": true,
+          "tpr": 0.76923,
+          "tpr_hi": 0.92,
+          "tpr_lo": 0.59259
+        }
+      ],
+      "test.marital": [
+        {
+          "calib_gap": 0.01918,
+          "count": 2751.0,
+          "defaults": 631.0,
+          "fpr": 0.39811,
+          "fpr_hi": 0.4206,
+          "fpr_lo": 0.37719,
+          "group": "married",
+          "selection": 0.48055,
+          "selection_hi": 0.49946,
+          "selection_lo": 0.46151,
+          "sparse": false,
+          "tpr": 0.75753,
+          "tpr_hi": 0.79147,
+          "tpr_lo": 0.72419
+        },
+        {
+          "calib_gap": 0.02279,
+          "count": 3171.0,
+          "defaults": 673.0,
+          "fpr": 0.41193,
+          "fpr_hi": 0.43146,
+          "fpr_lo": 0.39157,
+          "group": "single",
+          "selection": 0.49101,
+          "selection_hi": 0.50843,
+          "selection_lo": 0.4722,
+          "sparse": false,
+          "tpr": 0.78455,
+          "tpr_hi": 0.81514,
+          "tpr_lo": 0.75116
+        },
+        {
+          "calib_gap": 0.11132,
+          "count": 66.0,
+          "defaults": 22.0,
+          "fpr": 0.54545,
+          "fpr_hi": 0.68889,
+          "fpr_lo": 0.39211,
+          "group": "others",
+          "selection": 0.63636,
+          "selection_hi": 0.75,
+          "selection_lo": 0.51561,
+          "sparse": true,
+          "tpr": 0.81818,
+          "tpr_hi": 0.96,
+          "tpr_lo": 0.63636
+        },
+        {
+          "calib_gap": 0.32567,
+          "count": 12.0,
+          "defaults": 1.0,
+          "fpr": 0.54545,
+          "fpr_hi": 0.84615,
+          "fpr_lo": 0.22202,
+          "group": "unknown",
+          "selection": 0.5,
+          "selection_hi": 0.8,
+          "selection_lo": 0.2,
+          "sparse": true,
+          "tpr": 0.0,
+          "tpr_hi": 0.0,
+          "tpr_lo": 0.0
+        }
+      ],
+      "test.sex": [
+        {
+          "calib_gap": 0.02617,
+          "count": 2365.0,
+          "defaults": 581.0,
+          "fpr": 0.4204,
+          "fpr_hi": 0.44433,
+          "fpr_lo": 0.39693,
+          "group": "male",
+          "selection": 0.50571,
+          "selection_hi": 0.52742,
+          "selection_lo": 0.48501,
+          "sparse": false,
+          "tpr": 0.76764,
+          "tpr_hi": 0.80208,
+          "tpr_lo": 0.73391
+        },
+        {
+          "calib_gap": 0.01757,
+          "count": 3635.0,
+          "defaults": 746.0,
+          "fpr": 0.3991,
+          "fpr_hi": 0.41746,
+          "fpr_lo": 0.38068,
+          "group": "female",
+          "selection": 0.4762,
+          "selection_hi": 0.49354,
+          "selection_lo": 0.45891,
+          "sparse": false,
+          "tpr": 0.7748,
+          "tpr_hi": 0.80607,
+          "tpr_lo": 0.74459
+        }
+      ]
+    },
+    "proxy_auc": {
+      "age_band": 0.6513,
+      "marital": 0.6942,
+      "sex": 0.5539
+    },
+    "rule_failures": [
+      "oof.marital.fpr"
+    ],
+    "threshold": 0.145
+  },
   "kickoff": {
     "holdout_rows": 4802,
     "model": "logistic C=1, PLAN \u00a75 pipeline",
