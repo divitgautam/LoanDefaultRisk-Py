@@ -7,8 +7,8 @@
 **Approved by Divit:** project P08 and the new `D:\Wolf\Python\<Name>-Py` folder type, 2026-12-11
 **Open (owner: task, prompt file):**
 1. Divit: run /egm:egm-review on docs/PLAN.md (Claude resolves findings into docs/review/egm_PLAN.md)
-2. Divit: approve UCI record 350 (ChatGPT's pick) and its download into `data/raw/`
+2. Done 2026-12-11: UCI 350 approved and downloaded (data/SOURCE.md)
 3. Claude: Phase 0 (venv, feature check), then audit and R1
 **Budgets used / left:** API none · tokens: start the build in a fresh session (this kickoff came from a long one)
-**Next step:** /egm:egm-review on docs/PLAN.md, then the dataset decision
+**Next step:** /egm:egm-review on docs/PLAN.md (Divit types it), then Phase 0 in a fresh session
 **Links:** repo none yet (local git, private when created) · gates `D:\Wolf\Wolf-Agent-System\GATES.md#analysis-only-project`

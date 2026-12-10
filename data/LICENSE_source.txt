@@ -1,0 +1,8 @@
+Dataset: "Default of Credit Card Clients", UCI Machine Learning Repository, record 350.
+Creator: I-Cheng Yeh. Citation: Yeh, I. (2009). https://doi.org/10.24432/C55S3H
+
+Licence (as stated on https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients, read 2026-12-11):
+"This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+Licence terms: https://creativecommons.org/licenses/by/4.0/
+
+This project changes the data (renamed columns, flattened header, recoded categories kept distinct) and publishes aggregates only.
